@@ -33,7 +33,7 @@ export const webProjects = [
     name: "OPIC",
     url: "opic-app.com",
     description:
-      "OPIC's public site. My part is the React Native app behind it.",
+      "Built the website for the OPIC nightlife app, as well as the app itself.",
     color: "#e64bd6",
     color2: "#7c3aed",
     screenshot: "/screens/web/opic.jpg",
