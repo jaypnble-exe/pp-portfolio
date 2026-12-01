@@ -5,6 +5,8 @@ Design direction: **"Phone-first showcase"**. A dark, Apple-product-page style s
 
 > The approved visual reference is `design/reference.html` (the static HTML prototype).
 > When unsure how something should look or move, open it and match it. Do not invent a new style.
+>
+> **Owner decision (UI refine, Dec 2026) overrides the reference where they differ:** no gradient text or gradient buttons, no coloured ambient haze, no mono eyebrow labels over headings, no "X. Muted Y." two-tone headlines, no rainbow icon tiles, no fake HUD text. See §1a.
 
 ---
 
@@ -16,6 +18,16 @@ Design direction: **"Phone-first showcase"**. A dark, Apple-product-page style s
 4. **Performance first.** Server Components by default. Only animated or interactive pieces are Client Components (`"use client"`).
 5. **Mobile works perfectly.** Every section must look intentional at 375px wide.
 6. **Accessible.** Respect `prefers-reduced-motion`, keyboard focus states, alt text, semantic HTML.
+
+## 1a. Anti-template rules (owner decision)
+
+1. **One accent, used sparingly.** `--accent` (#5b8cff) is for focus rings and the scene progress line only. Per-project colours appear only in real app icons and the app list progress bar.
+2. **Plain headings.** One specific heading per section, in plain white. No gradient words, no muted second half, no slogans. Vary the treatment (centered over the phone, left-aligned with a note, ruled list).
+3. **Mono only for real info:** URLs, the footer row. Not as eyebrow labels.
+4. **Few pills.** Tech is a muted "A · B · C" line, not a row of tags.
+5. **Icons:** monochrome `lucide-react` line icons (`text-muted`, stroke 1.75). No coloured squircle tiles or emoji in the UI (lock-screen notification icons are part of the phone fiction).
+6. **CTAs:** max two in the hero (one solid white primary, one outlined secondary). The CV download appears once, as a row in Contact.
+7. **Copy:** plain, specific, first person where natural. No hype words ("seamless", "cutting-edge", "elevate", "empower"). Don't invent facts, numbers or clients. Page copy lives in `src/data/copy.ts`.
 
 ---
 
@@ -79,8 +91,9 @@ pnpm lint       # must pass before committing
    │  ├─ apps.ts
    │  ├─ web.ts
    │  ├─ stack.ts
-   │  └─ services.ts
-   ├─ hooks/        useGlow.ts, useReducedMotion.ts
+   │  ├─ services.ts
+   │  └─ copy.ts               # hero copy + section headings
+   ├─ hooks/        useReducedMotion.ts, useMediaQuery.ts, useFrameSequence.ts
    └─ lib/          utils.ts (cn helper), types.ts
 ```
 
@@ -98,7 +111,7 @@ Define in `globals.css` as CSS variables, then map them into the Tailwind theme.
   --line-hi: rgba(255,255,255,0.16);
   --text: #f4f5f8;
   --muted: #8b90a0;
-  --glow: #5b8cff;          /* changes with the active app */
+  --accent: #5b8cff;        /* focus rings + scene progress only */
 
   --blue: #5b8cff;
   --violet: #b56bff;
@@ -109,12 +122,12 @@ Define in `globals.css` as CSS variables, then map them into the Tailwind theme.
 }
 ```
 
-- **Brand gradient:** `linear-gradient(100deg, #5b8cff, #b56bff 50%, #ff6b9d)`. Used on gradient headline words only.
+- **No brand gradient** in the UI (owner decision). The only gradient left is the `<Logo>` mark.
 - **Radii:** buttons 13–16px · cards 20–30px · pills 99px.
 - **Headings:** weight 800, tracking `-0.045em` to `-0.05em`, line-height ~0.95.
-- **Labels:** JetBrains Mono, 12px, uppercase, tracking `.04em`.
+- **Mono (`label` utility):** JetBrains Mono, 12px, uppercase, tracking `.04em`. Footer only; URLs use mono at normal case.
 - **Easing:** `cubic-bezier(.2,.8,.2,1)` for all reveal/slide transitions.
-- **Background:** near-black with a faint star field, plus a fixed radial "ambient" glow tinted by `--glow`.
+- **Background:** near-black with a faint star field, plus a fixed, neutral (white ~3.5%) radial light at the top. No colour, no per-app tint.
 - Dark theme only. No light mode.
 
 ---
@@ -195,10 +208,10 @@ Seed `apps.ts`, `web.ts`, `stack.ts` and `services.ts` with the placeholder data
 
 ### 6.2 Hero — `Hero.tsx`
 - Two columns (one column under 1000px).
-- **Left:** "OPEN" green pill + "Taking new projects"; headline `Apps that live in` / gradient `your pocket.`; one-line lead; two CTAs (Explore apps ↓, Let's talk); stat row (12 apps, 40+ projects, 5+ years, 4.8★).
+- **Left:** headline `I build mobile apps and websites.` (plain white); lead (name, role / tagline); a muted "Available for new projects" line; two CTAs (See the apps ↓ primary, Get in touch secondary); stat row (12 apps, 40+ projects, 5+ years, 4.8★). Copy in `src/data/copy.ts`.
 - **Right:** `<HeroPortrait>`: `profile.jpg` (a monochrome side profile on black) with no frame or background. A radial mask fades its black backdrop into the page so no edge shows. No phone mockup (owner decision).
 - Three floating glass "orbit" chips around the portrait: React Native, Next.js, Shipped to stores.
-- **Scroll-scrubbed scenes (owner decision, overrides the above when present):** clips of Pejay link the sections. `pnpm frames <video> <name>` writes `public/scenes/<name>/`; scenes are configured in `src/data/scenes.ts` and rendered by `<ScrubScene>` (`components/scene/`) as full-screen pinned stages with HUD and `<SceneLayer>` overlays timed by scroll range. `intro` (hero + phone) replaces the two-column hero (stat cards in `src/data/hero.ts`); `laptop` sits between Apps and Web. A scene’s `handoff` fades the site’s own IPhone/MacBook mockup in over the filmed device (hand-measured `keys`; re-measure when a clip is replaced), then glides it onto the next section’s `[data-handoff]` device: the scene section overlaps the next one by 100dvh so both line up at the swap. Frames load only when a scene is near. Reduced motion falls back to the static hero and hides the other scenes.
+- **Scroll-scrubbed scenes (owner decision, overrides the above when present):** clips of Pejay link the sections. `pnpm frames <video> <name>` writes `public/scenes/<name>/`; scenes are configured in `src/data/scenes.ts` and rendered by `<ScrubScene>` (`components/scene/`) as full-screen pinned stages with a thin progress line (no counter or labels) and `<SceneLayer>` overlays timed by scroll range. `intro` (hero + phone) replaces the two-column hero (stat cards in `src/data/hero.ts`); `laptop` sits between Apps and Web. A scene’s `handoff` fades the site’s own IPhone/MacBook mockup in over the filmed device (hand-measured `keys`; re-measure when a clip is replaced), then glides it onto the next section’s `[data-handoff]` device: the scene section overlaps the next one by 100dvh so both line up at the swap. Frames load only when a scene is near. Reduced motion falls back to the static hero and hides the other scenes.
 
 ### 6.3 App Showcase — `AppShowcase.tsx` (client) — **the signature section**
 - Wrapper height = `apps.length * 90vh + 40vh`. Inner container is `position: sticky; top: 0; height: 100vh`.
@@ -206,38 +219,33 @@ Seed `apps.ts`, `web.ts`, `stack.ts` and `services.ts` with the placeholder data
   - `activeIndex = floor(progress * apps.length)`
   - `local = fractional progress within the current app`
 - Desktop grid has three columns:
-  1. **Info panel:** app icon, name, category, rating/downloads/platforms row, tech tags, App Store + Google Play badges. It cross-fades and slides up on change.
+  1. **Info panel:** app icon, name, category, one-line description, rating/downloads/platforms row, tech as a muted line, App Store + Google Play badges. It cross-fades and slides up on change.
   2. **Phone:** `<IPhone>`. Screens sit in a horizontal track and slide with `translateX((i - active) * 105%)`. The phone rotates `rotateY((0.5 - local) * 22deg)` as you scroll.
   3. **App list:** clickable rows with an emoji icon, a progress bar under the active row (width = `local`), and a click that scrolls to that app's segment.
-- On change, update `--glow` on `<html>` to the active app's color (via the `useGlow` hook) so the ambient light shifts.
+- The ambient light does not change per app (owner decision; `useGlow` was removed).
 - **Mobile (<1000px):** stack the title, phone (`min(46vw, 210px)` wide) and a compact centered info panel. Hide the list and show pagination dots.
 - **Reduced motion:** disable the rotation and swap instantly instead of sliding.
 - Screen rendering: if `app.screenshot` exists, render `next/image` filling the screen; otherwise render the placeholder component for `app.screen`.
 
 ### 6.4 Web Showcase — `WebShowcase.tsx` (client)
-- Section header: mono label "WEB · NEXT.JS" + `On the big screen` / muted `too.`
-- Left: stacked tab cards. The active card expands (grid-rows 0fr→1fr) to show tags and KPIs, with a ↗ link to the live site.
+- Section header: left-aligned `Websites and web apps` with a one-line note on the right.
+- Left: stacked tab cards (neutral borders). The active card expands (grid-rows 0fr→1fr) to show a one-line description, tech as a muted line and KPIs, with a ↗ link to the live site.
 - Right: `<MacBook>` with a browser bar showing the project URL. Screens cross-fade and scale (1.03→1).
 - Auto-rotate every 4.5s; stop auto-rotating after the user clicks a tab. Pause while the section is offscreen.
 
-### 6.5 Stack — `StackDock.tsx` (client)
-- macOS-style dock: glass bar holding rounded-square icons with a short code (e.g. "RN") in the tech's color, separated by group dividers.
-- Magnification on hover (desktop pointer only): `scale = 1 + max(0, 1 - distance/150) * 0.55`, `transform-origin: bottom`.
-- A tooltip with the full name appears above each icon on hover.
-- Below the dock: 4 category cards (Frontend, Mobile, Backend, DevOps), each with a colored square and tags.
-- On mobile the dock wraps and has no magnification.
+### 6.5 Stack — `StackDock.tsx`
+- Heading `What I work with`, then four columns (Frontend, Mobile, Backend, DevOps) under a hairline; each tool is a monochrome brand logo + name. Two columns on phones. No marquee, no dock, no tags (each tool appears once).
 
 ### 6.6 Services — `Services.tsx`
-- 4 square iOS-style widgets (2 columns on tablet, auto height on mobile). Each has a colored icon tile, a title and a one-line subtitle.
-- Lift on hover (`translateY(-6px)`).
+- Ruled list, 3 columns on desktop / 2 on tablet / 1 on phones. Each item: muted line icon, title, one-line subtitle. No bento, no tile glow, no hover lift.
 
 ### 6.7 Contact — `Contact.tsx`
-- Left: label, headline `Your app` / gradient `is next.`, and three contact rows (Email, WhatsApp, Call) that link to `mailto:`, `wa.me` and `tel:`.
-- Right: `<IPhone>` rotated `rotateY(12deg)` showing `<LockScreen>`: live KSA date and time (`<LiveClock>`), plus three notifications that stagger in (700ms apart) when the section enters the viewport.
+- Left: headline `Tell me what you're building.`, a one-line note, and ruled rows with line icons: Email, WhatsApp, Call (`mailto:`, `wa.me`, `tel:`) and CV (PDF download).
+- Right: `<IPhone>` rotated `rotateY(12deg)` showing `<LockScreen>` on a neutral dark wallpaper: live KSA date and time (`<LiveClock>`), plus two notifications (an enquiry and Pejay's reply, in `src/data/profile.ts`) that stagger in (700ms apart) when the section enters the viewport.
 - Optional: a "Send a message" form using a Server Action and Resend (name, email, message only).
 
 ### 6.8 Footer
-- Mono row: © year + name on the left; GitHub · LinkedIn · X · CV ↓ on the right.
+- Mono row: © year + name on the left; GitHub · LinkedIn · X on the right (hidden until filled in). The CV lives in Contact.
 
 ---
 
