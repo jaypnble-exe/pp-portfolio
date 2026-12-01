@@ -17,7 +17,7 @@ export const stack: StackGroup[] = [
     items: [
       { name: "React Native", short: "RN", color: "#61dafb", icon: "react" },
       { name: "Expo", short: "Ex", color: "#e5e5ea", icon: "expo" },
-      { name: "Reanimated", short: "Ra", color: "#b56bff" },
+      { name: "Reanimated", short: "Ra", color: "#b56bff", icon: "reanimated" },
     ],
   },
   {
