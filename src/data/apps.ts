@@ -27,7 +27,7 @@ export const apps: MobileApp[] = [
     emoji: "🌙",
     icon: "/screens/apps/icons/opic.jpg",
     category: "Nightlife · Events",
-    description: "I work on the live iOS app: mobile UI, venue and event features, integrations.",
+    description: "Built the iOS app: mobile UI, venue and event features, integrations.",
     color: "#e64bd6",
     color2: "#7c3aed",
     screenshot: "/screens/apps/opic-home.jpg",
