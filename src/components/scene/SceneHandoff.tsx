@@ -14,7 +14,6 @@ import { WebProjectScreen } from "@/components/screens/WebProjectScreen";
 import { frameBox } from "./drawScene";
 
 const LAND = 0.98; // scene progress where the mockup reaches its target
-const FADE_AWAY = 0.9; // scene progress where a mockup with no visible target starts fading
 const IPHONE_SCREEN = 0.93; // screen width / device width (3.5% bezel each side)
 const IPHONE_ASPECT = 19.5 / 9;
 const MAC_SIDE = 0.055; // MacBook side padding, share of its width
@@ -88,7 +87,7 @@ export function SceneHandoff({ scene, handoff }: { scene: SceneConfig; handoff: 
       h: (kh / 100) * f.h,
     });
     // A target below the fold (stacked phone layouts) can't be landed on: center the
-    // mockup instead and fade it out before the stage gives way.
+    // mockup instead and keep it up until the stage gives way, so there's no empty beat.
     const target = targetRect(handoff.target);
     const away = !target || target.y + target.h > stage.clientHeight;
     const to = away ? { x: (stage.clientWidth - from.w) / 2, y: from.y, w: from.w } : target;
@@ -97,7 +96,7 @@ export function SceneHandoff({ scene, handoff }: { scene: SceneConfig; handoff: 
     y.set(from.y + (to.y - from.y) * g);
     w.set(from.w + (to.w - from.w) * g);
     const shown = clamp01((p - handoff.appear) / 0.03);
-    opacity.set(away ? shown * (1 - clamp01((p - FADE_AWAY) / (LAND - FADE_AWAY))) : shown);
+    opacity.set(shown);
   };
 
   useMotionValueEvent(raw, "change", place);

@@ -2,7 +2,7 @@
 export function frameBox(w: number, h: number, aspect: number, keep: number | null) {
   const bw = keep ? w / keep : Math.max(w, h * aspect);
   const bh = bw / aspect;
-  return { x: (w - bw) / 2, y: (h - bh) * (keep ? 0.3 : 0.5), w: bw, h: bh };
+  return { x: (w - bw) / 2, y: (h - bh) / 2, w: bw, h: bh };
 }
 
 /** Feathers the edges of the drawn frame so its black backdrop melts into the page. */
@@ -24,7 +24,7 @@ function feather(ctx: CanvasRenderingContext2D, box: ReturnType<typeof frameBox>
   ctx.globalCompositeOperation = "source-over";
 }
 
-/** Desktop: cover the canvas. Phones: keep the middle `keep` of the frame width, a little above center. */
+/** Desktop: cover the canvas. Phones: keep the middle `keep` of the frame width, centered vertically. */
 export function drawScene(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
