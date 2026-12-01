@@ -1,24 +1,14 @@
-import { useId } from "react";
-
 /**
  * "<//>" mark: each slash is a P stem with a chevron bowl on its top half —
  * a mirrored P on the left and a P on the right (Pejay Paronable, as a code tag).
- * Decorative: pair it with the visible name.
+ * Monochrome (inherits the text colour). Decorative: pair it with the visible name.
  */
 export function Logo({ className }: { className?: string }) {
-  const id = useId();
   return (
     <svg viewBox="0 0 72 64" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id={id} x1="8" y1="10" x2="64" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#5b8cff" />
-          <stop offset=".5" stopColor="#b56bff" />
-          <stop offset="1" stopColor="#ff6b9d" />
-        </linearGradient>
-      </defs>
       <g
         fill="none"
-        stroke={`url(#${id})`}
+        stroke="currentColor"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"

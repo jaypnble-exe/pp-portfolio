@@ -122,7 +122,7 @@ Define in `globals.css` as CSS variables, then map them into the Tailwind theme.
 }
 ```
 
-- **No brand gradient** in the UI (owner decision). The only gradient left is the `<Logo>` mark.
+- **No brand gradient** anywhere (owner decision). The `<Logo>` mark is monochrome (`currentColor`); the favicons (`icon.svg`, `favicon.ico`, `apple-icon.png`) are a light mark on a dark rounded square so they show on light and dark tab bars.
 - **Radii:** buttons 13–16px · cards 20–30px · pills 99px.
 - **Headings:** weight 800, tracking `-0.045em` to `-0.05em`, line-height ~0.95.
 - **Mono (`label` utility):** JetBrains Mono, 12px, uppercase, tracking `.04em`. Footer only; URLs use mono at normal case.
