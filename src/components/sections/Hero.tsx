@@ -39,7 +39,7 @@ export function Hero() {
         </div>
       </SceneLayer>
       {heroBeats.map((beat) => (
-        <HeroBeatCard key={beat.label} beat={beat} />
+        <HeroBeatCard key={beat.unit} beat={beat} />
       ))}
     </ScrubScene>
   );

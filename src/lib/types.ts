@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { StackIconKey } from "./stackIcons";
 
 export type AppScreen = "fitness" | "ride" | "food" | "chat";
@@ -10,7 +11,6 @@ export interface MobileApp {
   icon?: string; // /screens/apps/icons/xxx.jpg (square app icon)
   category: string; // "Business"
   description?: string; // what you built / your role, shown under the name
-  highlight?: string; // short proof point shown as a pill, e.g. "Published to App Store & Google Play"
   color: string; // primary accent
   color2: string; // secondary accent
   screen?: AppScreen; // placeholder UI when there is no screenshot
@@ -69,8 +69,7 @@ export interface SceneConfig {
   vh: [mobile: number, desktop: number]; // pinned section height
   aspect: number; // frame width / height of the clip
   mobileKeep: number; // share of the frame width kept on phones; the rest is cropped
-  hud: string; // HUD caption, e.g. "PP // Intro"
-  caption?: { label: string; text: string; at: [start: number, end: number] };
+  caption?: { text: string; at: [start: number, end: number] }; // optional one-line overlay
   handoff?: SceneHandoff;
 }
 
@@ -89,10 +88,9 @@ export interface SceneHandoff {
 
 /** A card shown over the scroll-scrubbed hero clip while the scroll is inside `at`. */
 export interface HeroBeat {
-  label: string; // "01 · Mobile"
   value: string; // "12"
   unit: string; // "apps shipped"
-  tags: string[];
+  detail: string; // one muted line under the number
   side: "left" | "right"; // desktop placement; the figure moves to the other side
   at: [start: number, end: number]; // share of the pinned scroll (0–1)
 }
@@ -121,18 +119,13 @@ export interface ContactLink {
   label: string;
   hint: string;
   href: string;
-  emoji: string;
-  color: string;
+  icon: LucideIcon; // monochrome line icon
   external?: boolean;
+  download?: string; // saved file name; makes the row a download
 }
 
 export interface Service {
   title: string;
-  subtitle: string;
-  emoji: string;
-  color: string;
-  /** Bento size: "hero" = 2×2 feature tile, "wide" = 2×1; default is a 1×1 tile. */
-  size?: "hero" | "wide";
-  /** Detail tags, shown on hero/wide tiles only. */
-  points?: string[];
+  subtitle: string; // one line: what the client gets
+  icon: LucideIcon; // monochrome line icon
 }

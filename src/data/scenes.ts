@@ -10,8 +10,6 @@ export const introScene: SceneConfig = {
   aspect: 16 / 9,
   vh: [520, 600],
   mobileKeep: 0.45,
-  hud: "PP // Intro",
-  caption: { label: "Up next", text: "Mobile apps", at: [0.6, 0.84] },
   handoff: {
     device: "iphone",
     target: "apps",
@@ -31,8 +29,6 @@ export const laptopScene: SceneConfig = {
   aspect: 16 / 9,
   vh: [260, 300],
   mobileKeep: 0.75,
-  hud: "PP // Web",
-  caption: { label: "Up next", text: "Web apps", at: [0.12, 0.7] },
   handoff: {
     device: "macbook",
     target: "web",

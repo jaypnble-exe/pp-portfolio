@@ -8,7 +8,7 @@
   --line-hi: rgba(255, 255, 255, 0.16);
   --text: #f4f5f8;
   --muted: #8b90a0;
-  --glow: #5b8cff; /* changes with the active app (useGlow) */
+  --accent: #5b8cff; /* the one accent: focus rings and scene progress only */
 
   --blue: #5b8cff;
   --violet: #b56bff;
@@ -16,8 +16,6 @@
   --green: #30d158;
   --orange: #ff9f0a;
   --yellow: #ffd60a;
-
-  --brand-gradient: linear-gradient(100deg, #5b8cff, #b56bff 50%, #ff6b9d);
 
   color-scheme: dark;
 }
@@ -29,7 +27,7 @@
   --color-line-hi: var(--line-hi);
   --color-text: var(--text);
   --color-muted: var(--muted);
-  --color-glow: var(--glow);
+  --color-accent: var(--accent);
   --color-blue: var(--blue);
   --color-violet: var(--violet);
   --color-pink: var(--pink);
@@ -54,14 +52,6 @@
   --animate-dash: dash 1.2s linear infinite;
   --animate-typing: typing 1.2s infinite;
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-marquee: marquee 45s linear infinite;
-
-  /* Track holds the list twice; shifting by half loops seamlessly. */
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 
   @keyframes rise {
     from {
@@ -102,7 +92,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--glow);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -122,20 +112,12 @@ body {
   margin-inline: auto;
 }
 
-/* Gradient headline words only */
-@utility text-gradient {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ---------- Ambient background ---------- */
 .stars {
   position: fixed;
   inset: 0;
   z-index: -2;
-  opacity: 0.4;
+  opacity: 0.3;
   pointer-events: none;
   background-image:
     radial-gradient(1px 1px at 20% 30%, #fff, transparent),
@@ -151,12 +133,8 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
-    50% 45% at 50% 40%,
-    color-mix(in srgb, var(--glow) 28%, transparent),
-    transparent 70%
-  );
-  transition: background 1s;
+  /* Neutral and faint: lifts the black a touch near the top, no colour. */
+  background: radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%);
 }
 
 /* ---------- Devices ---------- */
@@ -172,8 +150,7 @@ body {
     background: linear-gradient(145deg, #3a3d46, #121318 40%, #2a2c33);
     box-shadow:
       0 0 0 1.5px #4a4d57 inset,
-      0 50px 100px -30px rgba(0, 0, 0, 0.9),
-      0 30px 80px -40px var(--glow);
+      0 50px 100px -30px rgba(0, 0, 0, 0.9);
     transform-style: preserve-3d;
   }
   /* side buttons: volume (left, two via shadow) + power (right) */

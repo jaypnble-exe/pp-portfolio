@@ -17,7 +17,7 @@ export function MacBook({ url, label, children, className }: MacBookProps) {
     <div role="img" aria-label={label} className={cn("relative px-[5.5%]", className)}>
       <div
         aria-hidden="true"
-        className="rounded-t-[18px] bg-linear-to-b from-[#2c2e35] to-[#1a1b20] px-3 pt-3 shadow-[0_0_0_1.5px_#3c3f48_inset,0_40px_90px_-30px_var(--glow)]"
+        className="rounded-t-[18px] bg-linear-to-b from-[#2c2e35] to-[#1a1b20] px-3 pt-3 shadow-[0_0_0_1.5px_#3c3f48_inset,0_40px_90px_-30px_rgba(0,0,0,.9)]"
       >
         <div className="relative flex aspect-16/10 flex-col overflow-hidden rounded-t-lg bg-[#0b0c10] text-[clamp(7px,1vw,12px)]">
           <div

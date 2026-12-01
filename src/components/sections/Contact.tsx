@@ -1,6 +1,6 @@
-import { ArrowRight, Download } from "lucide-react";
-import { contacts, profile } from "@/data/profile";
-import { Button } from "@/components/ui/Button";
+import { ArrowRight } from "lucide-react";
+import { headings } from "@/data/copy";
+import { contacts } from "@/data/profile";
 import { IPhone } from "@/components/device/IPhone";
 import { LockScreen } from "@/components/screens/LockScreen";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,46 +10,36 @@ export function Contact() {
     <section id="contact" className="pt-[100px] xs:pt-[130px]">
       <div className="site-wrap grid items-center gap-[50px] pb-[60px] desk:grid-cols-[1.1fr_1fr]">
         <Reveal>
-          <span className="label text-muted">Contact</span>
-          <h2 className="mt-3.5 text-[clamp(44px,6vw,84px)] leading-[.95] font-extrabold tracking-display">
-            Your app
-            <br />
-            <span className="text-gradient">is next.</span>
+          <h2 className="text-[clamp(40px,5vw,68px)] leading-[.98] font-extrabold tracking-display text-balance">
+            {headings.contact}
           </h2>
-          <ul className="mt-8 grid max-w-[460px] gap-2.5">
-            {contacts.map((c) => (
-              <li key={c.hint + c.label}>
+          <p className="mt-4 text-[17px] text-muted">{headings.contactNote}</p>
+          <ul className="mt-8 grid max-w-[460px] border-t border-line">
+            {contacts.map(({ label, hint, href, icon: Icon, external, download }) => (
+              <li key={hint + label} className="border-b border-line">
                 <a
-                  href={c.href}
-                  {...(c.external && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="flex items-center gap-3.5 rounded-[18px] border border-line bg-panel px-4 py-3.5 transition duration-250 hover:translate-x-1.5 hover:border-line-hi"
-                  style={{ "--c": c.color }}
+                  href={href}
+                  download={download}
+                  {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="group flex items-center gap-4 px-1 py-4 transition-colors"
                 >
-                  <span
+                  <Icon
+                    className="size-5 flex-none text-muted transition-colors group-hover:text-text"
+                    strokeWidth={1.75}
                     aria-hidden="true"
-                    className="grid size-11 flex-none place-items-center rounded-[13px] bg-(--c) text-xl"
-                  >
-                    {c.emoji}
-                  </span>
+                  />
                   <span className="min-w-0">
-                    <b className="block truncate text-base">{c.label}</b>
-                    <span className="text-xs text-muted">{c.hint}</span>
+                    <b className="block truncate text-base">{label}</b>
+                    <span className="text-xs text-muted">{hint}</span>
                   </span>
-                  <ArrowRight className="ml-auto size-4 flex-none text-muted" aria-hidden="true" />
+                  <ArrowRight
+                    className="ml-auto size-4 flex-none text-muted transition group-hover:translate-x-1 group-hover:text-text"
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             ))}
           </ul>
-          <Button
-            href={profile.cv}
-            download={profile.cvFileName}
-            size="lg"
-            variant="accent"
-            className="mt-4 w-full max-w-[460px] justify-center"
-          >
-            <Download className="size-4" aria-hidden="true" />
-            Download my CV
-          </Button>
         </Reveal>
         <Reveal
           index={1}
@@ -59,7 +49,7 @@ export function Contact() {
             <IPhone
               width="var(--lock-w)"
               showTime={false}
-              label="iPhone lock screen with a new project request"
+              label="iPhone lock screen with a new project enquiry"
             >
               <LockScreen />
             </IPhone>

@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
+import { headings } from "@/data/copy";
 import { webProjects } from "@/data/web";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 import { MacBook } from "@/components/device/MacBook";
 import { WebProjectScreen } from "@/components/screens/WebProjectScreen";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHead } from "@/components/ui/SectionHead";
 import { WebTab } from "./WebTab";
 
 const ROTATE_MS = 4500;
@@ -48,7 +48,13 @@ export function WebShowcase() {
   return (
     <section id="web" ref={section} className="pt-[100px] xs:pt-[130px]">
       <div className="site-wrap">
-        <SectionHead label="Web · Next.js" title="On the big screen" muted="too." />
+        {/* Left-aligned with a note on the right, unlike the centered apps title. */}
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+          <h2 className="text-[clamp(32px,4.4vw,56px)] leading-none font-extrabold tracking-heading text-balance">
+            {headings.web}
+          </h2>
+          <p className="text-[15px] text-muted">{headings.webNote}</p>
+        </Reveal>
         <div
           className="grid items-center gap-[50px] desk:grid-cols-[1fr_1.6fr]"
           onPointerEnter={() => setHovered(true)}

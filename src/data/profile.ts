@@ -1,4 +1,5 @@
-import type { ContactLink } from "@/lib/types";
+import { FileDown, Mail, MessageCircle, Phone } from "lucide-react";
+import type { ContactLink, LockNotification } from "@/lib/types";
 
 export const profile = {
   name: "Pejay Paronable",
@@ -20,26 +21,38 @@ export const profile = {
 };
 
 export const contacts: ContactLink[] = [
-  {
-    label: profile.email,
-    hint: "Email",
-    href: `mailto:${profile.email}`,
-    emoji: "✉️",
-    color: "#5b8cff",
-  },
+  { label: profile.email, hint: "Email", href: `mailto:${profile.email}`, icon: Mail },
   {
     label: "WhatsApp",
     hint: profile.phoneDisplay,
     href: profile.whatsapp,
-    emoji: "💬",
-    color: "#30d158",
+    icon: MessageCircle,
     external: true,
   },
+  { label: "Call", hint: profile.phoneDisplay, href: `tel:${profile.phone}`, icon: Phone },
   {
-    label: "Call me",
-    hint: profile.phoneDisplay,
-    href: `tel:${profile.phone}`,
-    emoji: "📞",
-    color: "#ff9f0a",
+    label: "CV",
+    hint: "PDF download",
+    href: profile.cv,
+    icon: FileDown,
+    download: profile.cvFileName,
+  },
+];
+
+// Lock screen in the Contact section: an enquiry and a reply, nothing more.
+export const lockNotifications: LockNotification[] = [
+  {
+    app: "Mail",
+    emoji: "✉️",
+    color: "#3a7bfd",
+    time: "now",
+    text: "Project enquiry: “We need an iOS and Android app. Free for a call?”",
+  },
+  {
+    app: "WhatsApp",
+    emoji: "💬",
+    color: "#25d366",
+    time: "now",
+    text: `${profile.name.split(" ")[0]}: Happy to. What time works for you?`,
   },
 ];

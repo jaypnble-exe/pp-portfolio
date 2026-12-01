@@ -7,12 +7,12 @@ export const webProjects = [
     name: "MAND/VCARD",
     url: "mandvcard.com",
     description:
-      "Built the Next.js website and connected it with the application's backend, authentication, database, APIs, profiles, subscriptions, and other product functionality.",
+      "Built the Next.js site and wired it to the app's backend: sign-in, profiles, subscriptions.",
     color: "#e0303a",
     color2: "#8f141b",
     screenshot: "/screens/web/mand-vcard.jpg",
     screenshotAlt: "MAND/VCARD homepage introducing digital business cards",
-    tech: ["Next.js", "Supabase", "Auth", "Subscriptions"],
+    tech: ["Next.js", "Supabase"],
     live: "https://mandvcard.com",
   },
   {
@@ -20,12 +20,12 @@ export const webProjects = [
     name: "MAND.SA",
     url: "mand.sa",
     description:
-      "Built the bilingual (English/Arabic) Next.js storefront for MAND's Saudi lifestyle brand, with the product catalog, search, customer accounts and cart running on Supabase.",
+      "Built the English/Arabic storefront: catalog, search, accounts and cart on Supabase.",
     color: "#b3202e",
     color2: "#8a5a3c",
     screenshot: "/screens/web/mand-sa.jpg",
     screenshotAlt: "MAND.SA storefront hero with patterned phone cases and bottles",
-    tech: ["Next.js", "Supabase", "E-commerce", "Arabic / RTL"],
+    tech: ["Next.js", "Supabase", "Arabic / RTL"],
     live: "https://mand.sa",
   },
   {
@@ -33,12 +33,12 @@ export const webProjects = [
     name: "OPIC",
     url: "opic-app.com",
     description:
-      "Production nightlife platform with a React Native mobile app. I work on the mobile UI, business features, venue/event functionality, integrations, debugging, testing, and ongoing product development.",
+      "OPIC's public site. My part is the React Native app behind it.",
     color: "#e64bd6",
     color2: "#7c3aed",
     screenshot: "/screens/web/opic.jpg",
     screenshotAlt: "OPIC website promoting the nightlife app",
-    tech: ["React Native", "Expo", "APIs", "Integrations"],
+    tech: ["React Native", "Expo"],
     live: "https://opic-app.com",
   },
   {
@@ -46,12 +46,12 @@ export const webProjects = [
     name: "Mainway Fitness",
     url: "mainwayfitness.com",
     description:
-      "SaaS platform built with Next.js and Supabase/PostgreSQL. Worked on authentication, permissions, database workflows, APIs, multi-client architecture, and business functionality.",
+      "Multi-client SaaS: I worked on sign-in, permissions, database workflows and APIs.",
     color: "#ffd60a",
     color2: "#ff9f0a",
     screenshot: "/screens/web/mainway-fitness.jpg",
     screenshotAlt: "Mainway Fitness homepage",
-    tech: ["Next.js", "Supabase", "PostgreSQL", "Multi-client"],
+    tech: ["Next.js", "Supabase", "PostgreSQL"],
     live: "https://mainwayfitness.com",
   },
   {
@@ -59,12 +59,12 @@ export const webProjects = [
     name: "Revel Tours",
     url: "reveltours.com",
     description:
-      "Built and maintained Next.js/Supabase functionality including database-driven features, authentication, APIs, and business workflows.",
+      "Built and maintain database features, sign-in and APIs for the sports tour site.",
     color: "#ff4d2e",
     color2: "#ffb020",
     screenshot: "/screens/web/revel-tours.jpg",
     screenshotAlt: "Revel Tours homepage with rugby, football and netball tour cards",
-    tech: ["Next.js", "Supabase", "Auth", "APIs"],
+    tech: ["Next.js", "Supabase"],
     live: "https://reveltours.com",
   },
   {
@@ -72,7 +72,7 @@ export const webProjects = [
     name: "MAND/VCARD Profiles",
     url: "mandvcard.com/jay",
     description:
-      "Worked on the public profile experience and the systems connecting digital profiles, user data, QR/NFC sharing, and backend services.",
+      "Worked on the public profile pages and their QR and NFC sharing.",
     color: "#5b8cff",
     color2: "#e0303a",
     screenshot: "/screens/web/mand-vcard-profile-jay.jpg",

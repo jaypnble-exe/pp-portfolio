@@ -1,9 +1,8 @@
-import { Check, Globe } from "lucide-react";
+import { Globe } from "lucide-react";
 import type { MobileApp } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { StoreBadge } from "@/components/ui/StoreBadge";
-import { Tag } from "@/components/ui/Tag";
 
 /** Only the stats the app actually has (rating/downloads are omitted for new apps). */
 const stats = (app: MobileApp): [value: string, label: string][] =>
@@ -39,7 +38,7 @@ export function AppInfo({ apps, active }: AppInfoProps) {
             <AppIcon
               app={app}
               px={64}
-              className="size-[46px] rounded-[13px] text-xl shadow-[0_12px_30px_-10px_var(--c)] desk:size-16 desk:rounded-[18px] desk:text-[28px]"
+              className="size-[46px] rounded-[13px] text-xl desk:size-16 desk:rounded-[18px] desk:text-[28px]"
             />
             <div className="text-left">
               <h3 className="text-[26px] leading-none font-extrabold tracking-[-0.04em] desk:text-4xl">
@@ -48,12 +47,6 @@ export function AppInfo({ apps, active }: AppInfoProps) {
               <p className="mt-1 text-[13px] text-muted">{app.category}</p>
             </div>
           </div>
-          {app.highlight && (
-            <p className="hidden items-center gap-2 rounded-full border border-green/30 bg-green/10 px-3 py-1.5 text-xs font-semibold text-green desk:inline-flex">
-              <Check className="size-3.5" aria-hidden="true" />
-              {app.highlight}
-            </p>
-          )}
           {app.description && (
             <p className="max-w-[400px] text-sm leading-normal text-text/80 desk:text-[15px]">
               {app.description}
@@ -67,12 +60,8 @@ export function AppInfo({ apps, active }: AppInfoProps) {
               </div>
             ))}
           </dl>
-          {/* Tags are desktop-only: on phones the description needs the room. */}
-          <div className="hidden flex-wrap gap-1.5 desk:flex">
-            {app.tech.map((t) => (
-              <Tag key={t}>{t}</Tag>
-            ))}
-          </div>
+          {/* Desktop-only: on phones the description needs the room. */}
+          <p className="hidden text-[13px] text-muted desk:block">{app.tech.join(" · ")}</p>
           <div className="hidden gap-2 desk:flex">
             {app.appStore && <StoreBadge store="apple" href={app.appStore} appName={app.name} />}
             {app.playStore && <StoreBadge store="google" href={app.playStore} appName={app.name} />}

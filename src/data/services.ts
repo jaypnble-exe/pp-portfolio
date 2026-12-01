@@ -1,38 +1,36 @@
+import { Bell, CreditCard, Database, Globe, Smartphone, Store } from "lucide-react";
 import type { Service } from "@/lib/types";
 
-// Bento order matters: on desktop (4 columns) this fills a 4×3 grid exactly —
-// hero (2×2) + four 1×1 tiles, then two 1×1 tiles + one wide (2×1).
+// What a client gets, one line each. Order: the two main deliverables first.
 export const services: Service[] = [
   {
-    title: "AI-assisted development",
-    subtitle: "I ship faster with AI in the loop, from exploring a codebase to features and fixes.",
-    emoji: "🤖",
-    color: "#b56bff",
-    size: "hero",
-    points: ["Claude Code", "Codex", "Automation workflows", "Debugging", "Refactors"],
+    title: "iOS and Android apps",
+    subtitle: "One React Native codebase, both platforms.",
+    icon: Smartphone,
   },
   {
-    title: "Mobile apps",
-    subtitle: "React Native · Expo · App flow",
-    emoji: "📱",
-    color: "#5b8cff",
+    title: "Websites and web apps",
+    subtitle: "Next.js, from storefronts to multi-client SaaS.",
+    icon: Globe,
   },
-  { title: "Web apps", subtitle: "Next.js · SaaS · Dashboards", emoji: "🖥️", color: "#00b4d8" },
   {
-    title: "APIs & integrations",
-    subtitle: "REST · Auth · Third-party",
-    emoji: "🔌",
-    color: "#30d158",
+    title: "Backend, sign-in and data",
+    subtitle: "Accounts, permissions and APIs on Supabase.",
+    icon: Database,
   },
-  { title: "Payments", subtitle: "Gateways · Subscriptions", emoji: "💳", color: "#ffd60a" },
-  { title: "Notifications", subtitle: "Push · In-app · Email", emoji: "🔔", color: "#ff6b9d" },
-  { title: "Media handling", subtitle: "Upload · Storage · Images", emoji: "🖼️", color: "#ff9f0a" },
   {
-    title: "Store releases",
-    subtitle: "Production builds, published end to end.",
-    emoji: "🚀",
-    color: "#ff453a",
-    size: "wide",
-    points: ["App Store", "Google Play"],
+    title: "Payments and subscriptions",
+    subtitle: "Gateways and recurring plans in your app.",
+    icon: CreditCard,
+  },
+  {
+    title: "Notifications and media",
+    subtitle: "Push, in-app and email; uploads and images.",
+    icon: Bell,
+  },
+  {
+    title: "App Store and Google Play releases",
+    subtitle: "Production builds taken through review.",
+    icon: Store,
   },
 ];

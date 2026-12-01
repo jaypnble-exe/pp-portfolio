@@ -6,6 +6,7 @@ async function CopyrightYear() {
   return new Date().getFullYear();
 }
 
+// The CV download lives once, in the Contact section.
 export function Footer() {
   const links = [
     ["GitHub", profile.socials.github],
@@ -30,9 +31,6 @@ export function Footer() {
             {label}
           </a>
         ))}
-        <a href={profile.cv} download={profile.cvFileName} className="hover:text-text">
-          CV <span aria-hidden="true">↓</span>
-        </a>
       </div>
     </footer>
   );

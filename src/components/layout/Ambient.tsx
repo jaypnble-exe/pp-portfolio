@@ -1,4 +1,4 @@
-/** Fixed star field + radial glow tinted by `--glow`. */
+/** Fixed star field + a faint neutral light at the top of the page. */
 export function Ambient() {
   return (
     <>

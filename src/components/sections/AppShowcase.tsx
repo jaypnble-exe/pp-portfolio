@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { apps } from "@/data/apps";
-import { useGlow } from "@/hooks/useGlow";
+import { headings } from "@/data/copy";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 import { IPhone } from "@/components/device/IPhone";
@@ -19,7 +19,6 @@ export function AppShowcase() {
   const wrapper = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [started, setStarted] = useState(false);
 
   const { scrollYProgress } = useScroll({ target: wrapper, offset: ["start start", "end end"] });
   const local = useTransform(scrollYProgress, (p) => toFrame(p) % 1);
@@ -28,10 +27,7 @@ export function AppShowcase() {
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     setActive(Math.floor(toFrame(p)));
-    setStarted(p > 0);
   });
-
-  useGlow(started ? apps[active].color : null);
 
   function scrollToApp(i: number) {
     const el = wrapper.current;
@@ -50,9 +46,8 @@ export function AppShowcase() {
     >
       <div className="sticky top-0 site-wrap grid h-screen content-center gap-3.5 pt-[70px] [--sc-w:min(46vw,210px)] desk:grid-cols-[1fr_auto_1fr] desk:items-center desk:gap-[50px] desk:pt-[180px] desk:pb-5 desk:[--sc-w:clamp(220px,min(22vw,(100vh-220px)/2.17),300px)]">
         <div className="text-center desk:absolute desk:inset-x-0 desk:top-24">
-          <span className="label text-muted">Mobile apps · scroll</span>
-          <h2 className="text-2xl font-extrabold tracking-[-0.04em] desk:text-[clamp(28px,3.4vw,42px)]">
-            Built with React Native
+          <h2 className="text-2xl font-extrabold tracking-[-0.04em] text-balance desk:text-[clamp(28px,3.4vw,42px)]">
+            {headings.apps}
           </h2>
         </div>
 

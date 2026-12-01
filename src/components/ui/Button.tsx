@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 interface ButtonProps {
   href: string;
   children: ReactNode;
-  /** `accent` (brand gradient) is reserved for the single most important action: the CV. */
-  variant?: "primary" | "secondary" | "accent";
+  /** One `primary` (solid white) per group; everything else is `secondary`. */
+  variant?: "primary" | "secondary";
   size?: "md" | "lg";
   /** Download the target instead of navigating; the value is the saved file name. */
   download?: string;
@@ -14,9 +14,7 @@ interface ButtonProps {
 
 const VARIANTS = {
   primary: "bg-text text-black",
-  secondary: "border border-line-hi bg-white/6",
-  accent:
-    "bg-[image:var(--brand-gradient)] text-white shadow-[0_12px_32px_-10px_var(--violet)] hover:shadow-[0_16px_40px_-10px_var(--violet)]",
+  secondary: "border border-line-hi bg-white/6 hover:border-white/30",
 };
 
 /** Link styled as a button (all CTAs on the page navigate or download). */

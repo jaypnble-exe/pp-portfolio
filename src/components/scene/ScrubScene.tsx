@@ -119,16 +119,12 @@ export function ScrubScene(props: ScrubSceneProps) {
           >
             <SceneCanvas scene={scene} enabled={near} poster={first} hd={hd} />
           </motion.div>
-          <SceneHud label={scene.hud} />
+          <SceneHud />
           {children}
           {scene.caption && (
-            <SceneLayer
-              at={scene.caption.at}
-              className="inset-x-0 bottom-28 flex flex-col items-center gap-2 px-4 text-center"
-            >
-              <span className="label text-muted">{scene.caption.label}</span>
-              <p className="text-[clamp(32px,4.4vw,56px)] leading-[.95] font-extrabold tracking-display">
-                {scene.caption.text} <span aria-hidden="true">↓</span>
+            <SceneLayer at={scene.caption.at} className="inset-x-0 bottom-28 px-4 text-center">
+              <p className="text-[clamp(22px,2.6vw,32px)] font-bold tracking-[-0.03em] text-text/90">
+                {scene.caption.text}
               </p>
             </SceneLayer>
           )}

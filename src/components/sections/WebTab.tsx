@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { WebProject } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Tag } from "@/components/ui/Tag";
 
 interface WebTabProps {
   project: WebProject;
@@ -9,17 +8,14 @@ interface WebTabProps {
   onSelect: () => void;
 }
 
-/** Project card; the active one expands (grid-rows 0fr→1fr) to show tags + KPIs. */
+/** Project card; the active one expands (grid-rows 0fr→1fr) to show what I did + KPIs. */
 export function WebTab({ project, active, onSelect }: WebTabProps) {
   return (
     <div
       className={cn(
         "rounded-[20px] border p-5 transition duration-300",
-        active
-          ? "border-[color-mix(in_srgb,var(--c)_60%,transparent)] bg-panel shadow-[0_20px_50px_-30px_var(--c)]"
-          : "border-line bg-white/2 hover:border-line-hi",
+        active ? "border-line-hi bg-panel" : "border-line bg-white/2 hover:border-line-hi",
       )}
-      style={{ "--c": project.color }}
     >
       <div className="flex items-center justify-between gap-3">
         <button
@@ -28,7 +24,7 @@ export function WebTab({ project, active, onSelect }: WebTabProps) {
           aria-expanded={active}
           className="flex-1 text-left"
         >
-          <span className="label text-muted normal-case">{project.url}</span>
+          <span className="font-mono text-xs text-muted">{project.url}</span>
           <h3 className="text-[22px] font-extrabold tracking-[-0.03em]">{project.name}</h3>
         </button>
         {project.live && (
@@ -39,7 +35,7 @@ export function WebTab({ project, active, onSelect }: WebTabProps) {
             aria-label={`Open ${project.name} live site`}
             className={cn(
               "grid size-[34px] flex-none place-items-center rounded-full transition duration-300",
-              active ? "bg-(--c) text-black" : "bg-white/6",
+              active ? "bg-text text-black" : "bg-white/6",
             )}
           >
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -56,11 +52,7 @@ export function WebTab({ project, active, onSelect }: WebTabProps) {
           {project.description && (
             <p className="pt-3 text-sm leading-normal text-text/80">{project.description}</p>
           )}
-          <div className="flex flex-wrap gap-1.5 pt-3.5">
-            {project.tech.map((t) => (
-              <Tag key={t}>{t}</Tag>
-            ))}
-          </div>
+          <p className="pt-2 text-[13px] text-muted">{project.tech.join(" · ")}</p>
           {project.kpis && (
             <dl className="flex gap-5 pt-3.5">
               {project.kpis.map(([value, label]) => (

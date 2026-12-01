@@ -1,5 +1,5 @@
+import { hero } from "@/data/copy";
 import { profile } from "@/data/profile";
-import { Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const STATS = [
@@ -9,35 +9,24 @@ const STATS = [
   [profile.stats.rating, "Avg rating"],
 ];
 
-/** Hero left column: availability pill, headline, CTAs and stats. */
+/** Hero left column: headline, one line about Pejay, two CTAs and (static hero only) stats. */
 export function HeroIntro({ showStats = true }: { showStats?: boolean }) {
   return (
     <div className="animate-rise">
-      {profile.available && (
-        <p className="mb-[26px] inline-flex items-center gap-2.5 rounded-full border border-line bg-white/5 py-[7px] pr-3.5 pl-2 text-[13px] font-semibold">
-          <b className="rounded-full bg-green px-2 py-[3px] text-[11px] text-black">OPEN</b>
-          Taking new projects
-        </p>
-      )}
-      <h1 className="text-[clamp(46px,6.6vw,92px)] leading-[.95] font-extrabold tracking-display">
-        {/* nowrap: at ≥1380px the line is ~25px wider than its column; it spills into the gap */}
-        <span className="whitespace-nowrap">Apps that live in</span>
-        <br />
-        <span className="text-gradient">your pocket.</span>
+      <h1 className="text-[clamp(42px,5.6vw,80px)] leading-[.98] font-extrabold tracking-display">
+        {hero.headline}
       </h1>
-      <p className="mt-[22px] mb-8 text-[19px] font-medium text-muted">
-        <b className="text-text">{profile.name}</b> — {profile.role} building {profile.tagline}.
+      <p className="mt-[22px] text-[17px] font-medium text-muted xs:text-[19px]">
+        <b className="text-text">{profile.name}</b>, {profile.role.toLowerCase()}
+        <span className="block">{profile.tagline}</span>
       </p>
-      <div className="flex flex-wrap gap-3">
+      {profile.available && <p className="mt-1.5 text-sm text-muted">{hero.availability}</p>}
+      <div className="mt-8 flex flex-wrap gap-3">
         <Button href="#apps" size="lg">
-          Explore apps <span aria-hidden="true">↓</span>
-        </Button>
-        <Button href={profile.cv} download={profile.cvFileName} size="lg" variant="accent">
-          <Download className="size-4" aria-hidden="true" />
-          Download CV
+          {hero.primary} <span aria-hidden="true">↓</span>
         </Button>
         <Button href="#contact" size="lg" variant="secondary">
-          Let&apos;s talk
+          {hero.secondary}
         </Button>
       </div>
       {showStats && (
